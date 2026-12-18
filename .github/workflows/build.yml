@@ -36,13 +36,16 @@ jobs:
           rootProject.name = 'ElegantHitboxes'
           EOF
 
+      
       - name: Build mod
         run: |
           cd source/ElegantHitboxes
-          gradle build
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Elegant-Hitboxes-JAR
-          path: source/ElegantHitboxes/build/libs/*.jar
-          
+          for attempt in 1 2 3 4; do
+            echo "Build attempt $attempt"
+            if gradle build --no-daemon; then
+              exit 0
+            fi
+            echo "Build failed. Waiting before retry..."
+            sleep 60
+          done
+          exit 1
