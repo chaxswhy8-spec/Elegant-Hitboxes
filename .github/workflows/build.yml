@@ -22,8 +22,19 @@ jobs:
           gradle-version: '8.6'
 
       - name: Extract project
+        run: unzip -q ElegantHitboxes-cloud-build.zip -d source
+
+      - name: Fix Gradle settings
         run: |
-          unzip -q ElegantHitboxes-cloud-build.zip -d source
+          cat > source/ElegantHitboxes/settings.gradle <<'EOF'
+          pluginManagement {
+              repositories {
+                  maven { url = 'https://maven.fabricmc.net/' }
+                  gradlePluginPortal()
+              }
+          }
+          rootProject.name = 'ElegantHitboxes'
+          EOF
 
       - name: Build mod
         run: |
